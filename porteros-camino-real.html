@@ -1,0 +1,1246 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Porteros · Camino Real Polanco</title>
+<style>
+  :root{
+    --botella:#0c2b23;
+    --botella-2:#123a2f;
+    --botella-3:#17493a;
+    --marfil:#f6f1e7;
+    --marfil-2:#efe7d6;
+    --laton:#c19a4b;
+    --laton-2:#a97f33;
+    --laton-claro:#d9ba72;
+    --tinta:#1d2a25;
+    --gris:#68776f;
+    --verde:#1e7a4f;
+    --rojo:#b3392e;
+    --ambar:#9a6a14;
+    --vidrio:rgba(246,241,231,.82);
+    --vidrio-fuerte:rgba(246,241,231,.94);
+    --vidrio-borde:rgba(193,154,75,.46);
+    --sombra:0 18px 44px rgba(0,0,0,.28);
+    --radio:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    min-height:100vh;
+    font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+    color:var(--tinta);
+    background:
+      radial-gradient(1050px 620px at 88% -12%,rgba(193,154,75,.34),transparent 60%),
+      radial-gradient(900px 720px at -18% 112%,rgba(23,73,58,.72),transparent 56%),
+      linear-gradient(158deg,var(--botella) 0%,var(--botella-2) 48%,#081f19 100%);
+    background-attachment:fixed;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input,select{font:inherit}
+  button{cursor:pointer}
+  button:disabled{cursor:not-allowed;opacity:.52}
+  .envoltura{width:min(1240px,100%);margin:0 auto;padding:22px 18px 54px}
+  .vidrio{
+    background:var(--vidrio);
+    border:1px solid var(--vidrio-borde);
+    border-radius:var(--radio);
+    box-shadow:var(--sombra),inset 0 1px 0 rgba(255,255,255,.55);
+    backdrop-filter:blur(18px) saturate(1.22);
+    -webkit-backdrop-filter:blur(18px) saturate(1.22);
+  }
+  .escudo{
+    width:54px;height:54px;flex:0 0 54px;border-radius:17px;display:grid;place-items:center;
+    color:var(--laton-claro);
+    background:linear-gradient(145deg,var(--botella-3),var(--botella));
+    border:1px solid var(--vidrio-borde);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 24px rgba(12,43,35,.24);
+  }
+  .escudo svg{width:30px;height:30px}
+  .btn{
+    min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border:1px solid var(--vidrio-borde);border-radius:14px;padding:10px 17px;
+    background:rgba(255,255,255,.58);color:var(--botella);
+    font-size:14px;font-weight:750;text-decoration:none;
+    transition:transform .15s ease,background .15s ease,box-shadow .15s ease;
+  }
+  .btn:hover{background:rgba(255,255,255,.88);transform:translateY(-1px)}
+  .btn:active{transform:translateY(0)}
+  .btn svg{width:17px;height:17px;flex:0 0 17px}
+  .btn-primario{
+    color:var(--marfil);border-color:rgba(217,186,114,.72);
+    background:linear-gradient(145deg,var(--botella-3),var(--botella));
+    box-shadow:0 12px 26px rgba(12,43,35,.28),inset 0 1px 0 rgba(255,255,255,.16);
+  }
+  .btn-primario:hover{background:linear-gradient(145deg,#1d5745,var(--botella-2))}
+  .btn-laton{
+    color:#241a05;border-color:rgba(169,127,51,.72);
+    background:linear-gradient(145deg,#dec07a,var(--laton-2));
+  }
+  .btn-chico{min-height:40px;padding:8px 14px;border-radius:12px;font-size:13px}
+
+  /* ---------- Acceso ---------- */
+  #login{max-width:460px;margin:7vh auto 0;padding:38px 34px 32px;text-align:center}
+  #login .escudo{width:66px;height:66px;flex-basis:66px;margin:0 auto 17px;border-radius:21px}
+  #login .escudo svg{width:36px;height:36px}
+  #login h1{font-family:Georgia,"Times New Roman",serif;font-size:31px;font-weight:600;letter-spacing:.035em;color:var(--botella)}
+  #login .sub{margin:7px 0 27px;color:var(--gris);font-size:12px;font-weight:750;letter-spacing:.22em;text-transform:uppercase}
+  .campo-login{text-align:left;margin-bottom:14px}
+  .campo-login label,.campo label{
+    display:block;margin-bottom:7px;color:var(--gris);
+    font-size:11px;font-weight:850;letter-spacing:.13em;text-transform:uppercase;
+  }
+  .campo-login input,.campo input,.campo select{
+    width:100%;min-height:52px;border:1.5px solid rgba(12,43,35,.2);border-radius:15px;
+    padding:13px 15px;background:rgba(255,255,255,.76);color:var(--tinta);font-size:16px;outline:none;
+    transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
+  }
+  .campo-login input:focus,.campo input:focus,.campo select:focus{
+    border-color:var(--laton);background:#fff;box-shadow:0 0 0 4px rgba(193,154,75,.2);
+  }
+  .campo-clave{position:relative}
+  .campo-clave input{padding-right:56px;text-align:center;font-size:20px;letter-spacing:.3em}
+  .campo-clave.ok input{border-color:var(--verde);background:rgba(30,122,79,.13);box-shadow:0 0 0 4px rgba(30,122,79,.18)}
+  .campo-clave.mal input{border-color:var(--rojo);background:rgba(179,57,46,.09)}
+  .campo-clave.mal{animation:sacudir .45s ease}
+  @keyframes sacudir{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+  .ojo{
+    position:absolute;right:7px;top:50%;transform:translateY(-50%);
+    width:42px;height:42px;border:0;border-radius:11px;display:grid;place-items:center;
+    background:transparent;color:var(--gris);
+  }
+  .ojo:hover{background:rgba(12,43,35,.07);color:var(--botella)}
+  .ojo svg{width:22px;height:22px}
+  #btnEntrar{width:100%;min-height:54px;border-radius:16px;font-size:16px}
+  #loginMsg{min-height:22px;margin-top:14px;color:var(--rojo);font-size:14px;font-weight:700;line-height:1.45}
+  #login .nota{margin-top:5px;color:var(--gris);font-size:13px;line-height:1.6}
+  #login .nota b{color:var(--botella)}
+
+  /* ---------- Panel ---------- */
+  #panel{display:none}
+  header.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 20px;margin-bottom:16px}
+  header.top>div:nth-child(2){min-width:0}
+  header.top h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(23px,3.4vw,31px);font-weight:600;letter-spacing:.035em;color:var(--botella)}
+  header.top p{margin-top:2px;color:var(--gris);font-size:12px;font-weight:750;letter-spacing:.15em;text-transform:uppercase}
+  .top-der{margin-left:auto;display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap}
+  .pill{
+    min-height:40px;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
+    background:rgba(12,43,35,.08);border:1px solid var(--vidrio-borde);
+    color:var(--botella);font-size:13px;font-weight:750;white-space:nowrap;
+  }
+  .pill.portero{background:rgba(193,154,75,.18)}
+  .punto{width:9px;height:9px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 4px rgba(30,122,79,.18)}
+  .punto.mal{background:var(--rojo);box-shadow:0 0 0 4px rgba(179,57,46,.18)}
+
+  .resumen{display:grid;grid-template-columns:1.35fr 1fr 1.15fr .85fr;gap:14px;margin-bottom:16px}
+  .dato-resumen{min-height:126px;padding:19px 20px;position:relative;overflow:hidden}
+  .dato-resumen .etiqueta{color:var(--gris);font-size:11px;font-weight:850;letter-spacing:.14em;text-transform:uppercase}
+  .dato-resumen .valor{margin-top:8px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(27px,3.2vw,38px);line-height:1.08;color:var(--botella);overflow-wrap:anywhere}
+  .dato-resumen .detalle{margin-top:8px;color:var(--gris);font-size:13px;line-height:1.5}
+  .dato-resumen.ganancia{
+    color:var(--marfil);border-color:rgba(217,186,114,.72);
+    background:
+      radial-gradient(360px 190px at 92% -20%,rgba(217,186,114,.42),transparent 62%),
+      linear-gradient(145deg,var(--botella-3),var(--botella) 68%);
+  }
+  .dato-resumen.ganancia .etiqueta{color:var(--laton-claro)}
+  .dato-resumen.ganancia .valor{color:var(--marfil);font-size:clamp(36px,4.4vw,52px)}
+  .dato-resumen.ganancia .detalle{color:rgba(246,241,231,.78)}
+  .dato-resumen.ganancia .detalle b{color:var(--laton-claro)}
+
+  .aviso-servidor{
+    display:none;margin-bottom:16px;padding:14px 17px;border-radius:16px;
+    background:rgba(246,241,231,.92);border:1px solid rgba(176,122,30,.55);color:#6d4d10;
+    font-size:14px;font-weight:650;line-height:1.55;
+  }
+  .aviso-servidor.visible{display:block}
+
+  .rejilla{display:grid;grid-template-columns:minmax(360px,440px) minmax(0,1fr);gap:16px;align-items:start}
+  .columna{display:flex;flex-direction:column;gap:16px;min-width:0}
+  section.tarjeta{padding:21px 22px}
+  #seccionCrear{position:sticky;top:16px}
+  .tarjeta-cab{display:flex;align-items:center;gap:12px;margin-bottom:7px}
+  .tarjeta-cab .icono{
+    width:40px;height:40px;flex:0 0 40px;border-radius:13px;display:grid;place-items:center;
+    background:rgba(12,43,35,.09);border:1px solid var(--vidrio-borde);color:var(--botella);
+  }
+  .tarjeta-cab .icono svg{width:21px;height:21px}
+  .tarjeta-cab h2{font-family:Georgia,"Times New Roman",serif;font-size:21px;font-weight:600;letter-spacing:.025em;color:var(--botella)}
+  .tarjeta-cab .der{margin-left:auto;display:flex;align-items:center;gap:8px}
+  .descripcion{margin-bottom:16px;color:var(--gris);font-size:13.5px;line-height:1.6}
+  .descripcion b{color:var(--botella)}
+  .conteo{
+    min-width:38px;padding:7px 10px;border-radius:999px;text-align:center;
+    background:rgba(12,43,35,.08);border:1px solid var(--vidrio-borde);
+    color:var(--botella);font-size:13px;font-weight:850;
+  }
+
+  .form-rejilla{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+  .campo{min-width:0}
+  .campo.ancho{grid-column:1/-1}
+  .campo .ayuda{margin-top:6px;color:var(--gris);font-size:12px;line-height:1.45}
+  .segmentos{display:flex;gap:4px;padding:4px;border:1px solid rgba(12,43,35,.15);border-radius:14px;background:rgba(12,43,35,.08)}
+  .segmentos button{
+    flex:1;min-height:44px;border:0;border-radius:11px;padding:9px 6px;
+    background:transparent;color:var(--gris);font-size:13.5px;font-weight:800;
+    transition:background .15s ease,color .15s ease,box-shadow .15s ease;
+  }
+  .segmentos button.activo{background:var(--botella);color:var(--marfil);box-shadow:0 5px 14px rgba(12,43,35,.28)}
+  .resumen-servicio{
+    margin:16px 0;padding:15px 16px;border:1px dashed rgba(169,127,51,.62);border-radius:16px;
+    background:rgba(193,154,75,.11);
+  }
+  .resumen-servicio .fila{display:flex;justify-content:space-between;gap:16px;padding:4px 0;color:var(--gris);font-size:13.5px;line-height:1.45}
+  .resumen-servicio .fila b{color:var(--botella);text-align:right;overflow-wrap:anywhere}
+  .resumen-servicio .fila.total{margin-top:7px;padding-top:11px;border-top:1px solid rgba(169,127,51,.34);align-items:center}
+  .resumen-servicio .fila.total b{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1}
+  .cae-en{
+    margin-top:11px;padding:11px 13px;border-radius:12px;
+    background:rgba(12,43,35,.9);color:rgba(246,241,231,.82);font-size:13.5px;line-height:1.55;
+  }
+  .cae-en b{color:var(--laton-claro)}
+  #btnCrear{width:100%;min-height:56px;border-radius:16px;font-size:16px}
+  .msg-form{display:none;margin-bottom:14px;padding:12px 14px;border-radius:13px;font-size:13.5px;font-weight:700;line-height:1.5}
+  .msg-form.visible{display:block}
+  .msg-form.error{background:rgba(179,57,46,.11);border:1px solid rgba(179,57,46,.42);color:#7d241c}
+  .msg-form.ok{background:rgba(30,122,79,.12);border:1px solid rgba(30,122,79,.42);color:#145c3a}
+
+  .vacio{
+    padding:27px 18px;border:1px dashed rgba(12,43,35,.2);border-radius:16px;
+    background:rgba(255,255,255,.38);color:var(--gris);text-align:center;font-size:14px;line-height:1.65;
+  }
+  .vacio b{color:var(--botella)}
+  .rol-fila{
+    display:flex;align-items:center;gap:13px;margin-bottom:9px;padding:12px 13px;
+    border:1px solid rgba(12,43,35,.11);border-radius:16px;background:rgba(255,255,255,.48);
+  }
+  .rol-fila.siguiente{
+    border-color:rgba(169,127,51,.78);
+    background:linear-gradient(115deg,rgba(217,186,114,.34),rgba(255,255,255,.62));
+    box-shadow:0 10px 24px rgba(169,127,51,.16);
+  }
+  .rol-lugar{
+    width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:grid;place-items:center;
+    border:1px solid var(--vidrio-borde);background:rgba(12,43,35,.09);
+    color:var(--botella);font-family:Georgia,"Times New Roman",serif;font-size:19px;font-weight:700;
+  }
+  .rol-fila.siguiente .rol-lugar{background:linear-gradient(145deg,#dec07a,var(--laton-2));color:#241a05}
+  .avatar{
+    width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;overflow:hidden;
+    background:linear-gradient(145deg,var(--botella-3),var(--botella));color:var(--laton-claro);
+    font-family:Georgia,"Times New Roman",serif;font-size:15px;font-weight:700;
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  .rol-quien{flex:1;min-width:0}
+  .rol-quien .nombre{display:block;color:var(--botella);font-size:15.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rol-quien .detalle{display:block;margin-top:2px;color:var(--gris);font-size:12.5px;line-height:1.45;overflow-wrap:anywhere}
+  .le-toca{
+    display:inline-flex;margin-bottom:4px;padding:3px 9px;border-radius:999px;
+    background:var(--botella);color:var(--laton-claro);
+    font-size:10.5px;font-weight:900;letter-spacing:.11em;text-transform:uppercase;
+  }
+  .estado-rol,.estado-servicio{
+    flex:0 0 auto;padding:5px 11px;border-radius:999px;border:1px solid;
+    font-size:11.5px;font-weight:850;letter-spacing:.04em;white-space:nowrap;
+  }
+  .estado-rol.enrol,.estado-servicio.aceptado{background:rgba(30,122,79,.12);border-color:rgba(30,122,79,.42);color:var(--verde)}
+  .estado-rol.servicio,.estado-servicio.esperando{background:rgba(176,122,30,.14);border-color:rgba(176,122,30,.48);color:var(--ambar)}
+  .estado-rol.ausente,.estado-servicio.terminado{background:rgba(104,119,111,.14);border-color:rgba(104,119,111,.42);color:var(--gris)}
+  .estado-servicio.encurso{background:rgba(12,43,35,.11);border-color:rgba(12,43,35,.38);color:var(--botella)}
+  .estado-servicio.cancelado{background:rgba(179,57,46,.1);border-color:rgba(179,57,46,.42);color:var(--rojo)}
+
+  .pestanas{display:flex;gap:4px;margin-bottom:14px;padding:4px;border:1px solid rgba(12,43,35,.15);border-radius:14px;background:rgba(12,43,35,.08)}
+  .pestanas button{
+    flex:1;min-height:44px;border:0;border-radius:11px;padding:9px 8px;
+    background:transparent;color:var(--gris);font-size:13.5px;font-weight:850;
+  }
+  .pestanas button.activo{background:var(--botella);color:var(--marfil);box-shadow:0 5px 14px rgba(12,43,35,.26)}
+  .servicio{
+    margin-bottom:10px;padding:15px 16px;border:1px solid rgba(12,43,35,.11);border-radius:16px;
+    background:rgba(255,255,255,.5);
+  }
+  .servicio.mio{border-color:rgba(169,127,51,.58);background:linear-gradient(120deg,rgba(217,186,114,.2),rgba(255,255,255,.58))}
+  .servicio.nuevo{animation:destacar 1.6s ease}
+  @keyframes destacar{0%{box-shadow:0 0 0 0 rgba(193,154,75,.55)}100%{box-shadow:0 0 0 16px rgba(193,154,75,0)}}
+  .servicio-cab{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .folio{font-family:Georgia,"Times New Roman",serif;font-size:16px;font-weight:700;letter-spacing:.045em;color:var(--botella)}
+  .sello-tuyo{
+    padding:4px 10px;border-radius:999px;background:var(--botella);color:var(--laton-claro);
+    font-size:10.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;
+  }
+  .servicio-monto{margin-left:auto;font-family:Georgia,"Times New Roman",serif;font-size:21px;font-weight:700;color:var(--botella);white-space:nowrap}
+  .servicio-destino{margin-top:8px;color:var(--tinta);font-size:17px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+  .servicio-meta{margin-top:5px;color:var(--gris);font-size:13.5px;line-height:1.65;overflow-wrap:anywhere}
+  .servicio-meta b{color:var(--botella)}
+  .servicio-asignacion{
+    margin-top:11px;padding:10px 12px;border-radius:12px;
+    background:rgba(12,43,35,.07);color:var(--gris);font-size:13.5px;line-height:1.55;
+  }
+  .servicio-asignacion b{color:var(--botella)}
+  footer.pie{
+    margin-top:24px;text-align:center;color:rgba(246,241,231,.68);
+    font-size:12px;font-weight:700;letter-spacing:.13em;line-height:1.9;text-transform:uppercase;
+  }
+  #toasts{
+    position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translateX(-50%);z-index:80;width:min(92vw,560px);
+    display:flex;flex-direction:column;align-items:center;gap:9px;pointer-events:none;
+  }
+  .toast{
+    width:100%;padding:14px 19px;border:1px solid var(--vidrio-borde);border-radius:16px;
+    background:rgba(12,43,35,.96);color:var(--marfil);box-shadow:0 16px 38px rgba(0,0,0,.36);
+    font-size:14.5px;font-weight:750;line-height:1.5;text-align:center;
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    animation:aparecer .28s ease;
+  }
+  .toast.error{background:rgba(116,31,24,.97)}
+  @keyframes aparecer{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+
+  @media (max-width:980px){
+    .resumen{grid-template-columns:1fr 1fr}
+    .dato-resumen.ganancia{grid-column:1/-1}
+    .rejilla{grid-template-columns:1fr}
+    #seccionCrear{position:static}
+  }
+  @media (max-width:640px){
+    .envoltura{padding:14px 12px 44px}
+    #login{margin-top:4vh;padding:32px 22px 27px}
+    header.top{align-items:flex-start;padding:16px}
+    header.top .escudo{width:48px;height:48px;flex-basis:48px}
+    .top-der{flex:1 1 100%;width:100%;margin-left:0;justify-content:flex-start}
+    .resumen{gap:11px}
+    .dato-resumen{min-height:112px;padding:17px}
+    section.tarjeta{padding:19px 16px}
+    .form-rejilla{grid-template-columns:1fr}
+    .campo.ancho{grid-column:auto}
+    .segmentos button{font-size:13px;padding-inline:4px}
+    .rol-fila{align-items:flex-start}
+    .avatar{display:none}
+    .estado-rol{margin-top:3px}
+    .servicio-monto{margin-left:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="envoltura">
+
+  <main id="login" class="vidrio" aria-labelledby="tituloLogin">
+    <div class="escudo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16"/><path d="M5 17a7 7 0 0 1 14 0"/><path d="M12 10V8"/><circle cx="12" cy="6.4" r="1.4"/><path d="M3 20h18"/></svg>
+    </div>
+    <h1 id="tituloLogin">Porteros</h1>
+    <div class="sub">Camino Real Polanco</div>
+    <form id="formLogin" autocomplete="off">
+      <div class="campo-login">
+        <label for="inPortero">Tu nombre de portero</label>
+        <input id="inPortero" type="text" autocomplete="name" placeholder="Nombre y apellido">
+      </div>
+      <div class="campo-login">
+        <label for="inClave">Clave de coordinador</label>
+        <div class="campo-clave" id="campoClave">
+          <input id="inClave" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••••••" aria-label="Clave de coordinador">
+          <button type="button" class="ojo" id="btnOjo" aria-label="Ver u ocultar la clave">
+            <svg id="ojoAbierto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg id="ojoCerrado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.8 9.8 0 0 1 12 6c6.5 0 10 6 10 6a17.6 17.6 0 0 1-2.9 3.4M6.6 6.9A16.9 16.9 0 0 0 2 12s3.5 6 10 6c1.5 0 2.9-.3 4.1-.9"/></svg>
+          </button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primario" id="btnEntrar">Entrar</button>
+    </form>
+    <div id="loginMsg" role="alert" aria-live="polite"></div>
+    <p class="nota">Tu nombre queda en cada servicio que crees.<br><b>Tu ganancia solo suma tus servicios.</b></p>
+  </main>
+
+  <div id="panel">
+    <header class="top vidrio">
+      <div class="escudo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16"/><path d="M5 17a7 7 0 0 1 14 0"/><path d="M12 10V8"/><circle cx="12" cy="6.4" r="1.4"/><path d="M3 20h18"/></svg>
+      </div>
+      <div>
+        <h1>Porteros</h1>
+        <p>Camino Real Polanco · Puerta y rol</p>
+      </div>
+      <div class="top-der">
+        <span class="pill portero" id="pillPortero">Portero</span>
+        <span class="pill"><span class="punto" id="puntoServidor"></span><span id="textoServidor">Conectando</span></span>
+        <span class="pill" id="reloj">—</span>
+        <a class="btn btn-chico btn-laton" href="https://esteban1092.github.io/demo-chat-choferes/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/></svg>
+          Chat
+        </a>
+        <button type="button" class="btn btn-chico" id="btnSalir">Salir</button>
+      </div>
+    </header>
+
+    <section class="resumen" aria-label="Resumen del portero y del rol">
+      <article class="dato-resumen ganancia vidrio">
+        <div class="etiqueta">Tu ganancia de hoy</div>
+        <div class="valor" id="gananciaHoy">$0 MXN</div>
+        <div class="detalle" id="gananciaDetalle">Solo suma los servicios creados por ti.</div>
+      </article>
+      <article class="dato-resumen vidrio">
+        <div class="etiqueta">Creados por ti</div>
+        <div class="valor" id="creadosPorTi">0</div>
+        <div class="detalle" id="creadosDetalle">Servicios de hoy con tu nombre.</div>
+      </article>
+      <article class="dato-resumen vidrio">
+        <div class="etiqueta">Le toca el siguiente</div>
+        <div class="valor" id="primeroRol">Sin choferes</div>
+        <div class="detalle" id="primeroDetalle">El servicio cae solo en el primero del rol.</div>
+      </article>
+      <article class="dato-resumen vidrio">
+        <div class="etiqueta">En el rol</div>
+        <div class="valor" id="totalRol">0</div>
+        <div class="detalle">Choferes formados hoy, por lugar.</div>
+      </article>
+    </section>
+
+    <div class="aviso-servidor" id="avisoServidor" role="alert"></div>
+
+    <main class="rejilla">
+      <section class="tarjeta vidrio" id="seccionCrear" aria-labelledby="tituloCrear">
+        <div class="tarjeta-cab">
+          <div class="icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+          <h2 id="tituloCrear">Crear servicio</h2>
+        </div>
+        <p class="descripcion">Elige destino, vehículo y pago. Al crearlo, <b>cae solo en el primero del rol</b> y queda con tu nombre de portero.</p>
+
+        <div class="msg-form" id="formMsg" role="alert" aria-live="polite"></div>
+
+        <form id="formCrear" autocomplete="off">
+          <div class="form-rejilla">
+            <div class="campo ancho">
+              <label for="selDestino">Destino</label>
+              <select id="selDestino"></select>
+              <p class="ayuda" id="destinoAyuda">Cargando destinos y tarifas del servidor.</p>
+            </div>
+
+            <div class="campo ancho">
+              <label>Vehículo</label>
+              <div class="segmentos" id="segVehiculo" role="group" aria-label="Vehículo">
+                <button type="button" data-val="sedan" class="activo" aria-pressed="true">Sedán</button>
+                <button type="button" data-val="suv" aria-pressed="false">SUV</button>
+              </div>
+            </div>
+
+            <div class="campo">
+              <label for="inPasajero">Huésped</label>
+              <input id="inPasajero" type="text" placeholder="Nombre, si lo sabes">
+            </div>
+            <div class="campo">
+              <label for="inHabitacion">Habitación</label>
+              <input id="inHabitacion" type="text" inputmode="numeric" placeholder="Ej. 512">
+            </div>
+
+            <div class="campo ancho">
+              <label>Forma de pago</label>
+              <div class="segmentos" id="segPago" role="group" aria-label="Forma de pago">
+                <button type="button" data-val="efectivo" class="activo" aria-pressed="true">Efectivo</button>
+                <button type="button" data-val="tarjeta" aria-pressed="false">Tarjeta</button>
+                <button type="button" data-val="cargo_habitacion" aria-pressed="false">Habitación</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="resumen-servicio" aria-live="polite">
+            <div class="fila"><span>Destino</span><b id="resDestino">—</b></div>
+            <div class="fila"><span>Vehículo</span><b id="resVehiculo">Sedán</b></div>
+            <div class="fila"><span>Pago</span><b id="resPago">Efectivo</b></div>
+            <div class="fila total"><span>Tarifa</span><b id="resTarifa">—</b></div>
+            <div class="cae-en" id="caeEn">Revisando quién está primero en el rol.</div>
+          </div>
+
+          <button type="submit" class="btn btn-primario" id="btnCrear" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span id="btnCrearTexto">Crear servicio</span>
+          </button>
+        </form>
+      </section>
+
+      <div class="columna">
+        <section class="tarjeta vidrio" id="seccionRol" aria-labelledby="tituloRol">
+          <div class="tarjeta-cab">
+            <div class="icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
+            </div>
+            <h2 id="tituloRol">Rol de hoy</h2>
+            <div class="der">
+              <span class="conteo" id="conteoRol">0</span>
+              <button type="button" class="btn btn-chico" id="btnRefrescar">Actualizar</button>
+            </div>
+          </div>
+          <p class="descripcion" id="rolDescripcion">Por lugar, en orden de llegada. El siguiente servicio le toca solo al primero disponible.</p>
+          <div id="listaRol"><div class="vacio">Cargando el rol de hoy.</div></div>
+        </section>
+
+        <section class="tarjeta vidrio" id="seccionServicios" aria-labelledby="tituloServicios">
+          <div class="tarjeta-cab">
+            <div class="icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16.5 5.6 10a2 2 0 0 1 2-1.5h8.8a2 2 0 0 1 2 1.5L20 16.5"/><path d="M3 16.5h18V19a1 1 0 0 1-1 1h-1.2a1 1 0 0 1-1-1v-.5H6.2V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><circle cx="7.2" cy="13.6" r=".7" fill="currentColor"/><circle cx="16.8" cy="13.6" r=".7" fill="currentColor"/></svg>
+            </div>
+            <h2 id="tituloServicios">Servicios de hoy</h2>
+            <div class="der"><span class="conteo" id="conteoServicios">0</span></div>
+          </div>
+          <p class="descripcion">En <b>Mis servicios</b> ves solo los que creaste tú; esos son los que suman a tu ganancia.</p>
+          <div class="pestanas" role="group" aria-label="Filtrar servicios">
+            <button type="button" id="tabMios" class="activo" aria-pressed="true">Mis servicios</button>
+            <button type="button" id="tabTodos" aria-pressed="false">Todos hoy</button>
+          </div>
+          <div id="listaServicios"><div class="vacio">Cargando servicios de hoy.</div></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="pie">Porteros · Camino Real Polanco<br>El servicio cae solo en el primero del rol</footer>
+  </div>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var API = "https://rol-choferes.vercel.app/api/";
+
+  var clave = "";
+  var portero = "";
+  var servicios = [];
+  var tarifas = [];
+  var rol = [];
+  var vehiculoSel = "sedan";
+  var pagoSel = "efectivo";
+  var vistaServicios = "mios";
+  var ocupado = false;
+  var cargando = false;
+  var timer = null;
+  var relojTimer = null;
+  var tarifasFirma = "";
+  var foliosMiosSesion = {};
+  var ultimoFolio = "";
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  function llamar(accion, params){
+    var opts = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(params || {})
+    };
+    var ctrl = null;
+    var limite = null;
+    if (window.AbortController){
+      ctrl = new AbortController();
+      opts.signal = ctrl.signal;
+      limite = setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, 15000);
+    }
+    return fetch(API + accion, opts).then(function(res){
+      return res.json().catch(function(){ return null; }).then(function(datos){
+        if (limite) clearTimeout(limite);
+        if (datos === null) throw new Error("respuesta");
+        return datos;
+      });
+    }).catch(function(err){
+      if (limite) clearTimeout(limite);
+      throw err;
+    });
+  }
+
+  function texto(v){ return v === null || v === undefined ? "" : String(v); }
+  function primero(obj, claves){
+    for (var i = 0; i < claves.length; i++){
+      if (obj && obj[claves[i]] !== null && obj[claves[i]] !== undefined && obj[claves[i]] !== "") return obj[claves[i]];
+    }
+    return "";
+  }
+  function listaDe(datos, claves){
+    if (Array.isArray(datos)) return datos;
+    for (var i = 0; i < claves.length; i++){
+      if (datos && Array.isArray(datos[claves[i]])) return datos[claves[i]];
+    }
+    return null;
+  }
+  function esc(s){
+    return texto(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+  function normalizar(s){
+    return texto(s).trim().toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+      .replace(/\s+/g," ");
+  }
+  function dinero(n){
+    var v = Number(n);
+    if (!isFinite(v)) v = 0;
+    return "$" + v.toLocaleString("es-MX", { maximumFractionDigits: 0 }) + " MXN";
+  }
+  function horaTexto(iso){
+    if (!iso) return "";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return texto(iso);
+    return new Intl.DateTimeFormat("es-MX", {
+      hour: "2-digit", minute: "2-digit", hour12: true, timeZone: "America/Mexico_City"
+    }).format(d);
+  }
+  function iniciales(nombre){
+    var p = texto(nombre).trim().split(/\s+/).filter(Boolean);
+    if (!p.length) return "?";
+    var ini = p[0].charAt(0);
+    if (p.length > 1) ini += p[p.length - 1].charAt(0);
+    return ini.toUpperCase();
+  }
+  function toast(msg, esError){
+    var t = document.createElement("div");
+    t.className = "toast" + (esError ? " error" : "");
+    t.textContent = msg;
+    $("toasts").appendChild(t);
+    setTimeout(function(){ if (t.parentNode) t.parentNode.removeChild(t); }, 4600);
+  }
+  function mostrarFormMsg(msg, tipo){
+    var nodo = $("formMsg");
+    nodo.className = "msg-form visible " + (tipo || "error");
+    nodo.textContent = msg;
+  }
+  function ocultarFormMsg(){
+    $("formMsg").className = "msg-form";
+    $("formMsg").textContent = "";
+  }
+  function pagoTexto(p){
+    var v = normalizar(p);
+    if (v.indexOf("tarjeta") !== -1) return "Tarjeta";
+    if (v.indexOf("habit") !== -1) return "Cargo a habitación";
+    if (v.indexOf("efectivo") !== -1) return "Efectivo";
+    if (v.indexOf("transfer") !== -1) return "Transferencia";
+    return texto(p) || "—";
+  }
+  function vehiculoTexto(v){
+    var x = normalizar(v);
+    if (x.indexOf("suv") !== -1) return "SUV";
+    if (x.indexOf("sed") !== -1) return "Sedán";
+    return texto(v) || "—";
+  }
+  function estadoServicio(s){
+    return normalizar(primero(s, ["estado","estatus"])).replace(/\s+/g,"_") || "pendiente";
+  }
+  function estadoInfo(s){
+    var e = estadoServicio(s);
+    if (e === "pendiente") return { clase:"esperando", etiqueta:"Esperando chofer" };
+    if (e === "asignado") return { clase:"esperando", etiqueta:"Esperando respuesta" };
+    if (e === "aceptado") return { clase:"aceptado", etiqueta:"Aceptado" };
+    if (e === "en_curso") return { clase:"encurso", etiqueta:"En curso" };
+    if (e === "terminado" || e === "completado" || e === "finalizado") return { clase:"terminado", etiqueta:"Terminado" };
+    if (e === "cancelado") return { clase:"cancelado", etiqueta:"Cancelado" };
+    if (e === "rechazado") return { clase:"cancelado", etiqueta:"Rechazado" };
+    return { clase:"esperando", etiqueta:texto(primero(s,["estado","estatus"])) || "—" };
+  }
+
+  /* El nombre del portero viaja visible en el servicio. Se lee de
+     cliente_nombre / origen cuando el servidor los conserva y, como
+     respaldo, de la marca "· Portero: Nombre" en el pasajero. */
+  function extraerPortero(s){
+    var directo = texto(primero(s, ["creado_por","portero","portero_nombre","creador"])).trim();
+    if (directo) return directo.replace(/^portero\s*[:\-]\s*/i,"").trim();
+
+    var campos = [
+      texto(s && s.cliente_nombre),
+      texto(s && s.origen),
+      texto(s && s.pasajero)
+    ];
+    for (var i = 0; i < campos.length; i++){
+      var m = campos[i].match(/portero\s*[:\-]\s*([^·|]+)/i);
+      if (m && m[1].trim()) return m[1].trim();
+    }
+    return "";
+  }
+  function esMio(s){
+    var folio = texto(primero(s, ["folio","id"]));
+    if (folio && foliosMiosSesion[folio]) return true;
+    var creador = extraerPortero(s);
+    if (creador && normalizar(creador) === normalizar(portero)) return true;
+    var origen = normalizar(s && s.origen);
+    var cliente = normalizar(s && s.cliente_nombre);
+    return origen.indexOf("portero") !== -1 && cliente.indexOf(normalizar(portero)) !== -1;
+  }
+  function pasajeroVisible(s){
+    var pasajero = texto(s && s.pasajero).replace(/\s*·\s*Portero\s*:\s*.+$/i,"").trim();
+    if (pasajero) return pasajero;
+    var cliente = texto(s && s.cliente_nombre).trim();
+    if (cliente && !/^portero\s*[:\-]/i.test(cliente)) return cliente;
+    return "Huésped";
+  }
+  function origenTexto(s){
+    var creador = extraerPortero(s);
+    if (creador) return "Creado por portero " + creador;
+    var origen = normalizar(s && s.origen);
+    if (origen === "cliente") return "Web de clientes";
+    if (origen === "coordinacion") return "Coordinación";
+    if (origen === "conserjeria") return "Conserjería";
+    if (origen.indexOf("portero") !== -1) return "Portero";
+    return origen ? texto(s.origen) : "";
+  }
+
+  function nombreChofer(c){
+    return texto(primero(c, ["nombre","chofer","chofer_nombre"])) || "Chofer";
+  }
+  function estadoRol(c){
+    return normalizar(primero(c, ["estado_rol","estado","estatus"])).replace(/\s+/g,"_");
+  }
+  function ordenarRol(lista){
+    return lista.slice().sort(function(a,b){
+      var pa = Number(primero(a,["posicion","lugar","orden"]));
+      var pb = Number(primero(b,["posicion","lugar","orden"]));
+      if (isFinite(pa) && isFinite(pb) && pa !== pb) return pa - pb;
+      return 0;
+    });
+  }
+  function siguienteDelRol(){
+    for (var i = 0; i < rol.length; i++){
+      var e = estadoRol(rol[i]);
+      if (!e || e === "en_rol" || e === "disponible" || e === "esperando") {
+        return { chofer: rol[i], lugar: i + 1 };
+      }
+    }
+    return null;
+  }
+
+  function tarifaSeleccionada(){
+    var destino = $("selDestino").value;
+    var hallada = null;
+    tarifas.forEach(function(t){
+      if (texto(primero(t,["destino","nombre","ruta"])) === destino) hallada = t;
+    });
+    if (!hallada) return 0;
+    var monto = Number(hallada[vehiculoSel]);
+    if (!isFinite(monto) || monto <= 0) {
+      monto = Number(primero(hallada,["tarifa","precio","monto","costo"]));
+    }
+    return isFinite(monto) && monto > 0 ? monto : 0;
+  }
+
+  function pintarDestinos(){
+    var destinos = [];
+    tarifas.forEach(function(t){
+      var d = texto(primero(t,["destino","nombre","ruta"]));
+      if (d && destinos.indexOf(d) === -1) destinos.push(d);
+    });
+    var firma = destinos.join("|");
+    if (firma !== tarifasFirma){
+      tarifasFirma = firma;
+      var previo = $("selDestino").value;
+      var sel = $("selDestino");
+      sel.innerHTML = "";
+      if (!destinos.length){
+        var op = document.createElement("option");
+        op.value = "";
+        op.textContent = "Sin destinos en el servidor todavía";
+        sel.appendChild(op);
+      }
+      destinos.forEach(function(d){
+        var opcion = document.createElement("option");
+        opcion.value = d;
+        opcion.textContent = d;
+        sel.appendChild(opcion);
+      });
+      if (destinos.indexOf(previo) !== -1) sel.value = previo;
+    }
+    $("destinoAyuda").textContent = destinos.length
+      ? "Destinos y tarifas reales del servidor."
+      : "Cuando el servidor entregue las tarifas, aquí aparecen los destinos.";
+    pintarResumenServicio();
+  }
+
+  function pintarResumenServicio(){
+    var destino = $("selDestino").value;
+    var tarifa = tarifaSeleccionada();
+    var siguiente = siguienteDelRol();
+    $("resDestino").textContent = destino || "—";
+    $("resVehiculo").textContent = vehiculoSel === "suv" ? "SUV" : "Sedán";
+    $("resPago").textContent = pagoTexto(pagoSel);
+    $("resTarifa").textContent = tarifa ? dinero(tarifa) : "—";
+    if (siguiente){
+      $("caeEn").innerHTML = "Cae en <b>" + esc(nombreChofer(siguiente.chofer)) +
+        "</b>, lugar " + siguiente.lugar + " del rol. Solo le toca a él.";
+    } else if (rol.length){
+      $("caeEn").innerHTML = "Nadie está disponible en el rol ahora. El servicio queda esperando y <b>cae solo en el primero que quede disponible</b>.";
+    } else {
+      $("caeEn").innerHTML = "No hay choferes en el rol todavía. El servicio queda esperando y <b>cae solo en el primero que entre</b>.";
+    }
+    $("btnCrear").disabled = ocupado || !destino || !tarifa;
+  }
+
+  function pintarResumen(){
+    var mios = servicios.filter(esMio);
+    var vigentes = mios.filter(function(s){ return estadoServicio(s) !== "cancelado"; });
+    var ganancia = vigentes.reduce(function(total,s){
+      return total + (Number(primero(s,["tarifa","monto","precio"])) || 0);
+    },0);
+    var terminados = vigentes.filter(function(s){
+      var e = estadoServicio(s);
+      return e === "terminado" || e === "completado" || e === "finalizado";
+    }).reduce(function(total,s){
+      return total + (Number(primero(s,["tarifa","monto","precio"])) || 0);
+    },0);
+    var siguiente = siguienteDelRol();
+
+    $("gananciaHoy").textContent = dinero(ganancia);
+    $("gananciaDetalle").innerHTML = vigentes.length
+      ? "<b>" + vigentes.length + "</b> servicio" + (vigentes.length === 1 ? "" : "s") +
+        " creado" + (vigentes.length === 1 ? "" : "s") + " por ti. Los de otros no suman." +
+        (terminados ? "<br>Terminados: " + esc(dinero(terminados)) + "." : "")
+      : "Solo suma los servicios creados por ti.";
+    $("creadosPorTi").textContent = vigentes.length;
+    $("creadosDetalle").textContent = mios.length > vigentes.length
+      ? "Cancelados no cuentan en tu ganancia."
+      : "Servicios de hoy con tu nombre.";
+    $("primeroRol").textContent = siguiente ? nombreChofer(siguiente.chofer) : "Sin disponible";
+    $("primeroDetalle").textContent = siguiente
+      ? "Lugar " + siguiente.lugar + " del rol. Solo a él le cae el siguiente servicio."
+      : "El servicio espera y cae solo en el primero disponible.";
+    $("totalRol").textContent = rol.length;
+    $("conteoRol").textContent = rol.length;
+  }
+
+  function pintarRol(){
+    var cont = $("listaRol");
+    var siguiente = siguienteDelRol();
+    cont.innerHTML = "";
+    if (!rol.length){
+      cont.innerHTML = '<div class="vacio"><b>Nadie está en el rol de hoy todavía.</b><br>En cuanto un chofer se registre, aparece aquí en su lugar.</div>';
+      $("rolDescripcion").textContent = "Por lugar, en orden de llegada. El siguiente servicio le toca solo al primero disponible.";
+      return;
+    }
+    $("rolDescripcion").innerHTML = siguiente
+      ? "El siguiente servicio le toca a <b>" + esc(nombreChofer(siguiente.chofer)) +
+        "</b>, lugar " + siguiente.lugar + ". A nadie más."
+      : "Nadie está disponible ahora; el servicio espera al primero que quede libre.";
+    rol.forEach(function(c,i){
+      var lugar = i + 1;
+      var esSiguiente = siguiente && siguiente.chofer === c;
+      var e = estadoRol(c);
+      var etiqueta = "En el rol";
+      var clase = "enrol";
+      if (e === "en_servicio"){ etiqueta = "En servicio"; clase = "servicio"; }
+      else if (e === "ausente"){ etiqueta = "Ausente"; clase = "ausente"; }
+      else if (e && e !== "en_rol" && e !== "disponible" && e !== "esperando"){
+        etiqueta = texto(primero(c,["estado_rol","estado","estatus"])).replace(/_/g," ");
+        clase = "ausente";
+      }
+
+      var detalle = [];
+      var folio = texto(primero(c,["folio","chofer_folio"]));
+      if (folio) detalle.push(folio);
+      var carro = [texto(c.vehiculo), texto(c.color)].filter(Boolean).join(" · ");
+      if (carro) detalle.push(carro);
+      if (c.placas) detalle.push("Placas " + texto(c.placas));
+      var hora = horaTexto(primero(c,["hora","registrado_en","creado_en","creado"]));
+      if (hora) detalle.push("Desde " + hora);
+
+      var fila = document.createElement("div");
+      fila.className = "rol-fila" + (esSiguiente ? " siguiente" : "");
+
+      var pos = document.createElement("div");
+      pos.className = "rol-lugar";
+      pos.textContent = lugar;
+      pos.setAttribute("aria-label", "Lugar " + lugar);
+      fila.appendChild(pos);
+
+      var avatar = document.createElement("div");
+      avatar.className = "avatar";
+      var foto = texto(primero(c,["foto","foto_url","foto_perfil"]));
+      if (foto){
+        var img = document.createElement("img");
+        img.src = foto;
+        img.alt = "";
+        avatar.appendChild(img);
+      } else {
+        avatar.textContent = iniciales(nombreChofer(c));
+      }
+      fila.appendChild(avatar);
+
+      var quien = document.createElement("div");
+      quien.className = "rol-quien";
+      quien.innerHTML =
+        (esSiguiente ? '<span class="le-toca">Le toca</span>' : "") +
+        '<span class="nombre">' + esc(nombreChofer(c)) + "</span>" +
+        '<span class="detalle">Lugar ' + lugar + (detalle.length ? " · " + esc(detalle.join(" · ")) : "") + "</span>";
+      fila.appendChild(quien);
+
+      var estado = document.createElement("span");
+      estado.className = "estado-rol " + clase;
+      estado.textContent = etiqueta;
+      fila.appendChild(estado);
+      cont.appendChild(fila);
+    });
+  }
+
+  function pintarServicios(){
+    var mios = servicios.filter(esMio);
+    var lista = vistaServicios === "mios" ? mios : servicios;
+    $("conteoServicios").textContent = lista.length;
+    $("tabMios").className = vistaServicios === "mios" ? "activo" : "";
+    $("tabTodos").className = vistaServicios === "todos" ? "activo" : "";
+    $("tabMios").setAttribute("aria-pressed", vistaServicios === "mios" ? "true" : "false");
+    $("tabTodos").setAttribute("aria-pressed", vistaServicios === "todos" ? "true" : "false");
+    $("tabMios").textContent = "Mis servicios (" + mios.length + ")";
+    $("tabTodos").textContent = "Todos hoy (" + servicios.length + ")";
+
+    var cont = $("listaServicios");
+    cont.innerHTML = "";
+    if (!lista.length){
+      cont.innerHTML = vistaServicios === "mios"
+        ? '<div class="vacio"><b>Todavía no creas servicios hoy.</b><br>El primero que crees aparece aquí y empieza a sumar a tu ganancia.</div>'
+        : '<div class="vacio"><b>Todavía no hay servicios hoy.</b><br>Cuando se cree uno, aparece aquí en vivo.</div>';
+      return;
+    }
+
+    lista.forEach(function(s){
+      var info = estadoInfo(s);
+      var mio = esMio(s);
+      var folio = texto(primero(s,["folio","id"]));
+      var monto = Number(primero(s,["tarifa","monto","precio"])) || 0;
+      var meta = [];
+      meta.push("Huésped: <b>" + esc(pasajeroVisible(s)) + "</b>");
+      if (s.habitacion) meta.push("Hab. <b>" + esc(s.habitacion) + "</b>");
+      if (s.vehiculo) meta.push(esc(vehiculoTexto(s.vehiculo)));
+      if (s.forma_pago) meta.push(esc(pagoTexto(s.forma_pago)));
+      var creado = horaTexto(primero(s,["creado","creado_en","fecha_creacion"]));
+      if (creado) meta.push("Creado " + esc(creado));
+      var origen = origenTexto(s);
+      if (origen) meta.push(esc(origen));
+
+      var asignacion = "";
+      if (s.chofer_nombre){
+        asignacion = "Chofer: <b>" + esc(s.chofer_nombre) + "</b>" +
+          (s.chofer_folio ? " · " + esc(s.chofer_folio) : "");
+        var enRol = null;
+        rol.forEach(function(r){
+          if (texto(primero(r,["folio","chofer_folio"])) === texto(s.chofer_folio)) enRol = r;
+        });
+        if (enRol){
+          var datosCarro = [texto(enRol.vehiculo), texto(enRol.color)].filter(Boolean).join(" · ");
+          if (datosCarro) asignacion += " · " + esc(datosCarro);
+          if (enRol.placas) asignacion += " · Placas " + esc(enRol.placas);
+        }
+      } else if (estadoServicio(s) === "pendiente"){
+        asignacion = "Esperando chofer: cae solo en el primero que entre al rol.";
+      }
+      if (s.rechazado_por){
+        asignacion += (asignacion ? "<br>" : "") + "Rechazado por " + esc(s.rechazado_por) +
+          (s.chofer_nombre ? " · sigue con <b>" + esc(s.chofer_nombre) + "</b>" : " · pasa al siguiente del rol.");
+      }
+
+      var tarjeta = document.createElement("article");
+      tarjeta.className = "servicio" + (mio ? " mio" : "") + (folio && folio === ultimoFolio ? " nuevo" : "");
+      tarjeta.innerHTML =
+        '<div class="servicio-cab">' +
+          '<span class="folio">' + esc(folio || "Servicio") + "</span>" +
+          (mio ? '<span class="sello-tuyo">Tuyo</span>' : "") +
+          '<span class="estado-servicio ' + info.clase + '">' + esc(info.etiqueta) + "</span>" +
+          '<span class="servicio-monto">' + esc(monto ? dinero(monto) : "—") + "</span>" +
+        "</div>" +
+        '<div class="servicio-destino">' + esc(texto(s.destino) || "Destino") + "</div>" +
+        '<div class="servicio-meta">' + meta.join(" · ") + "</div>" +
+        (asignacion ? '<div class="servicio-asignacion">' + asignacion + "</div>" : "");
+      cont.appendChild(tarjeta);
+    });
+  }
+
+  function pintarTodo(){
+    pintarDestinos();
+    pintarResumen();
+    pintarRol();
+    pintarServicios();
+    pintarResumenServicio();
+  }
+
+  function estadoConexion(ok, mensaje){
+    $("puntoServidor").className = "punto" + (ok ? "" : " mal");
+    $("textoServidor").textContent = mensaje || (ok ? "En vivo" : "Sin conexión");
+    var aviso = $("avisoServidor");
+    if (ok){
+      aviso.className = "aviso-servidor";
+      aviso.textContent = "";
+    } else {
+      aviso.className = "aviso-servidor visible";
+      aviso.textContent = "No se pudo actualizar desde el servidor. La página sigue intentándolo cada 10 segundos; no crees el mismo servicio dos veces.";
+    }
+  }
+
+  function cargar(manual){
+    if (!clave || cargando) return Promise.resolve();
+    cargando = true;
+    if (manual) $("btnRefrescar").disabled = true;
+    var pEstado = llamar("plataforma_estado", {}).catch(function(){ return null; });
+    var pRol = llamar("rol_hoy", {}).catch(function(){ return null; });
+    return Promise.all([pEstado,pRol]).then(function(res){
+      var estado = res[0];
+      var rolHoy = res[1];
+      var okEstado = estado && estado.ok !== false;
+      var listaRolHoy = listaDe(rolHoy, ["rol","rol_hoy","choferes","lista_rol"]);
+
+      if (okEstado){
+        servicios = listaDe(estado,["servicios","servicios_hoy","lista_servicios"]) || [];
+        tarifas = listaDe(estado,["tarifas","lista_tarifas"]) || [];
+      }
+      if (listaRolHoy) {
+        rol = ordenarRol(listaRolHoy);
+      } else if (okEstado) {
+        rol = ordenarRol(listaDe(estado,["rol","rol_hoy","choferes","lista_rol"]) || []);
+      }
+
+      if (okEstado || listaRolHoy){
+        estadoConexion(true, "En vivo");
+        pintarTodo();
+        if (manual) toast("Rol, servicios y tarifas actualizados.");
+      } else {
+        estadoConexion(false, "Sin conexión");
+        if (manual) toast("No se pudo conectar con el servidor.", true);
+      }
+    }).then(function(){
+      cargando = false;
+      $("btnRefrescar").disabled = false;
+    });
+  }
+
+  function reloj(){
+    var ahora = new Date();
+    $("reloj").textContent =
+      new Intl.DateTimeFormat("es-MX",{weekday:"short",day:"numeric",month:"short",timeZone:"America/Mexico_City"}).format(ahora) +
+      " · " +
+      new Intl.DateTimeFormat("es-MX",{hour:"2-digit",minute:"2-digit",hour12:true,timeZone:"America/Mexico_City"}).format(ahora);
+  }
+
+  $("btnOjo").addEventListener("click", function(){
+    var inp = $("inClave");
+    var ver = inp.type === "password";
+    inp.type = ver ? "text" : "password";
+    $("ojoAbierto").style.display = ver ? "none" : "";
+    $("ojoCerrado").style.display = ver ? "" : "none";
+    inp.focus();
+  });
+
+  $("formLogin").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    if (ocupado) return;
+    var nombre = $("inPortero").value.trim().replace(/\s+/g," ");
+    var intento = $("inClave").value.trim();
+    if (nombre.length < 2){
+      $("loginMsg").textContent = "Escribe tu nombre de portero para que tus servicios queden a tu nombre.";
+      $("inPortero").focus();
+      return;
+    }
+    if (!intento){
+      $("loginMsg").textContent = "Escribe la clave de coordinador.";
+      $("inClave").focus();
+      return;
+    }
+    ocupado = true;
+    $("btnEntrar").disabled = true;
+    $("btnEntrar").textContent = "Verificando…";
+    $("loginMsg").textContent = "";
+
+    llamar("listar_choferes", { p_clave: intento }).then(function(datos){
+      var ok = Array.isArray(datos) || (datos && datos.ok !== false && (datos.choferes || datos.ok));
+      if (!ok){
+        $("campoClave").classList.remove("ok");
+        $("campoClave").classList.add("mal");
+        setTimeout(function(){ $("campoClave").classList.remove("mal"); }, 650);
+        $("loginMsg").textContent = "Clave incorrecta. Verifica la clave de coordinador e inténtalo de nuevo.";
+        $("inClave").value = "";
+        $("inClave").focus();
+        return;
+      }
+      clave = intento;
+      portero = nombre;
+      $("pillPortero").textContent = "Portero: " + portero;
+      $("campoClave").classList.add("ok");
+      setTimeout(function(){
+        $("login").style.display = "none";
+        $("panel").style.display = "block";
+        $("inClave").value = "";
+        reloj();
+        if (relojTimer) clearInterval(relojTimer);
+        relojTimer = setInterval(reloj, 20000);
+        cargar(false);
+        if (timer) clearInterval(timer);
+        timer = setInterval(function(){
+          if (!document.hidden) cargar(false);
+        }, 10000);
+        window.scrollTo(0,0);
+      }, 420);
+    }).catch(function(){
+      $("loginMsg").textContent = "No se pudo conectar con el servidor. Revisa la conexión e inténtalo de nuevo.";
+    }).then(function(){
+      ocupado = false;
+      $("btnEntrar").disabled = false;
+      $("btnEntrar").textContent = "Entrar";
+    });
+  });
+
+  $("btnSalir").addEventListener("click", function(){
+    clave = "";
+    portero = "";
+    servicios = [];
+    tarifas = [];
+    rol = [];
+    tarifasFirma = "";
+    foliosMiosSesion = {};
+    ultimoFolio = "";
+    vistaServicios = "mios";
+    if (timer) clearInterval(timer);
+    if (relojTimer) clearInterval(relojTimer);
+    timer = null;
+    relojTimer = null;
+    $("panel").style.display = "none";
+    $("login").style.display = "block";
+    $("inPortero").value = "";
+    $("inClave").value = "";
+    $("inPasajero").value = "";
+    $("inHabitacion").value = "";
+    $("campoClave").classList.remove("ok","mal");
+    $("loginMsg").textContent = "";
+    ocultarFormMsg();
+    $("inPortero").focus();
+    window.scrollTo(0,0);
+  });
+
+  function segmentos(id, alCambiar){
+    var cont = $(id);
+    cont.addEventListener("click", function(ev){
+      var btn = ev.target.closest ? ev.target.closest("button") : null;
+      if (!btn || !cont.contains(btn)) return;
+      Array.prototype.forEach.call(cont.querySelectorAll("button"), function(b){
+        var activo = b === btn;
+        b.classList.toggle("activo", activo);
+        b.setAttribute("aria-pressed", activo ? "true" : "false");
+      });
+      alCambiar(btn.getAttribute("data-val"));
+      pintarResumenServicio();
+    });
+  }
+  segmentos("segVehiculo", function(v){ vehiculoSel = v; });
+  segmentos("segPago", function(v){ pagoSel = v; });
+  $("selDestino").addEventListener("change", pintarResumenServicio);
+  $("btnRefrescar").addEventListener("click", function(){ cargar(true); });
+  $("tabMios").addEventListener("click", function(){ vistaServicios = "mios"; pintarServicios(); });
+  $("tabTodos").addEventListener("click", function(){ vistaServicios = "todos"; pintarServicios(); });
+
+  $("formCrear").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    if (ocupado) return;
+    var destino = $("selDestino").value;
+    var tarifa = tarifaSeleccionada();
+    var huesped = $("inPasajero").value.trim().replace(/\s+/g," ");
+    var habitacion = $("inHabitacion").value.trim();
+    ocultarFormMsg();
+
+    if (!destino){
+      mostrarFormMsg("Elige un destino de las tarifas del servidor.");
+      $("selDestino").focus();
+      return;
+    }
+    if (!tarifa){
+      mostrarFormMsg("No hay tarifa del servidor para ese destino y vehículo.");
+      return;
+    }
+    if (pagoSel === "cargo_habitacion" && !habitacion){
+      mostrarFormMsg("El cargo a habitación necesita el número de habitación.");
+      $("inHabitacion").focus();
+      return;
+    }
+
+    ocupado = true;
+    $("btnCrear").disabled = true;
+    $("btnCrearTexto").textContent = "Creando…";
+
+    var pasajeroConPortero = (huesped || "Huésped") + " · Portero: " + portero;
+    llamar("servicio_crear", {
+      p_clave: clave,
+      p_hotel: "Camino Real Polanco",
+      p_destino: destino,
+      p_vehiculo: vehiculoSel === "suv" ? "SUV" : "Sedán",
+      p_tarifa: tarifa,
+      p_forma_pago: pagoSel,
+      p_pasajero: pasajeroConPortero,
+      p_habitacion: habitacion || null,
+      p_origen: "portero",
+      p_cliente_nombre: "Portero: " + portero,
+      p_creado_por: portero,
+      p_portero: portero
+    }).then(function(datos){
+      if (!datos || datos.ok === false){
+        var detalle = texto(datos && (datos.estado || datos.detalle || datos.mensaje));
+        if (detalle === "CLAVE INCORRECTA"){
+          mostrarFormMsg("La clave de coordinador ya no es válida. Sal y vuelve a entrar con la clave vigente.");
+        } else {
+          mostrarFormMsg(detalle ? "No se pudo crear el servicio. (" + detalle + ")" : "No se pudo crear el servicio.");
+        }
+        return;
+      }
+
+      var servicio = datos.servicio || {};
+      var folio = texto(primero(servicio,["folio","id"]));
+      if (folio){
+        foliosMiosSesion[folio] = true;
+        ultimoFolio = folio;
+      }
+      vistaServicios = "mios";
+      $("inPasajero").value = "";
+      $("inHabitacion").value = "";
+
+      var asignado = datos.asignado_a && datos.asignado_a.nombre;
+      var mensaje = asignado
+        ? "Servicio " + folio + " creado a tu nombre. Cayó en " + asignado + ", primero del rol."
+        : "Servicio " + folio + " creado a tu nombre. Queda esperando al primero que entre al rol.";
+      mostrarFormMsg(mensaje, "ok");
+      toast(mensaje);
+
+      if (folio && servicio && Object.keys(servicio).length){
+        var local = {};
+        Object.keys(servicio).forEach(function(k){ local[k] = servicio[k]; });
+        if (!local.pasajero) local.pasajero = pasajeroConPortero;
+        if (!local.cliente_nombre) local.cliente_nombre = "Portero: " + portero;
+        if (!local.origen) local.origen = "portero";
+        if (!local.destino) local.destino = destino;
+        if (!local.tarifa) local.tarifa = tarifa;
+        if (!local.vehiculo) local.vehiculo = vehiculoSel === "suv" ? "SUV" : "Sedán";
+        if (!local.forma_pago) local.forma_pago = pagoSel;
+        if (!local.habitacion && habitacion) local.habitacion = habitacion;
+        if (datos.asignado_a){
+          local.chofer_nombre = datos.asignado_a.nombre;
+          local.chofer_folio = datos.asignado_a.folio;
+          if (!local.estado) local.estado = "asignado";
+        }
+        var existe = false;
+        servicios = servicios.map(function(s){
+          if (texto(primero(s,["folio","id"])) === folio){ existe = true; return local; }
+          return s;
+        });
+        if (!existe) servicios.unshift(local);
+        pintarTodo();
+      }
+      cargar(false);
+    }).catch(function(){
+      mostrarFormMsg("No se pudo conectar con el servidor. El servicio no se creó; inténtalo de nuevo.");
+      toast("No se pudo conectar con el servidor. El servicio no se creó.", true);
+    }).then(function(){
+      ocupado = false;
+      $("btnCrearTexto").textContent = "Crear servicio";
+      pintarResumenServicio();
+    });
+  });
+
+  $("inPortero").focus();
+})();
+</script>
+</body>
+</html>
