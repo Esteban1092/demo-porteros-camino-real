@@ -366,7 +366,7 @@ nav .activa,nav .activo,nav [aria-current="page"],.nav-secciones button.activa,.
  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 14px rgba(0,0,0,.16)}
 @media (prefers-reduced-motion:reduce){nav a,nav button{transition:none}}
 </style>
-</head>
+<style id="ganancias-portero">.ganancias-lista{display:grid;gap:10px}.ganancia-viaje{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(16px) saturate(160%)}.ganancia-viaje b{font-size:17px}.ganancia-viaje .meta{opacity:.78;font-size:13px;margin-top:3px}.ganancia-viaje .monto{text-align:right;white-space:nowrap}.ganancia-viaje .monto strong{font-size:22px;color:var(--laton-claro,#e8c987)}.ganancia-viaje.cancelado{opacity:.55}.servicio-ganancia{margin-top:8px;font-weight:700;color:var(--laton-claro,#e8c987)}</style></head>
 <body>
 <div class="envoltura">
 
@@ -394,7 +394,7 @@ nav .activa,nav .activo,nav [aria-current="page"],.nav-secciones button.activa,.
       <button type="submit" class="btn btn-primario" id="btnEntrar">Entrar</button>
     </form>
     <div id="loginMsg" role="alert" aria-live="polite"></div>
-    <p class="nota">Tu nombre queda en cada servicio que crees.<br><b>Tu ganancia solo suma tus servicios.</b></p>
+    <p class="nota">Tu nombre queda en cada servicio que crees.<br><b>Ganas el 10% de cada viaje que tú creas.</b></p>
   </main>
 
   <div id="panel">
@@ -422,7 +422,7 @@ nav .activa,nav .activo,nav [aria-current="page"],.nav-secciones button.activa,.
       <article class="dato-resumen ganancia vidrio">
         <div class="etiqueta">Tu ganancia de hoy</div>
         <div class="valor" id="gananciaHoy">$0 MXN</div>
-        <div class="detalle" id="gananciaDetalle">Solo suma los servicios creados por ti.</div>
+        <div class="detalle" id="gananciaDetalle">Es el 10% de los viajes creados por ti.</div>
       </article>
       <article class="dato-resumen vidrio">
         <div class="etiqueta">Creados por ti</div>
@@ -443,7 +443,12 @@ nav .activa,nav .activo,nav [aria-current="page"],.nav-secciones button.activa,.
 
     <div class="aviso-servidor" id="avisoServidor" role="alert"></div>
 
-    <main class="rejilla">
+    <section class="tarjeta vidrio" id="seccionGanancias" aria-labelledby="tituloGanancias" style="margin:18px 0">
+        <div class="tarjeta-cab"><h2 id="tituloGanancias">Mis ganancias por viaje</h2><div class="der"><span class="conteo" id="conteoGanancias">0</span></div></div>
+        <p class="descripcion">Ganas el <b>10% de cada viaje que tú creas</b>. Aquí ves viaje por viaje cuánto vas ganando; los cancelados no cuentan.</p>
+        <div class="ganancias-lista" id="listaGanancias"><div class="vacio">Todavía no creas viajes hoy.</div></div>
+      </section>
+      <main class="rejilla">
       <section class="tarjeta vidrio" id="seccionCrear" aria-labelledby="tituloCrear">
         <div class="tarjeta-cab">
           <div class="icono" aria-hidden="true">
@@ -529,7 +534,7 @@ nav .activa,nav .activo,nav [aria-current="page"],.nav-secciones button.activa,.
             <h2 id="tituloServicios">Servicios de hoy</h2>
             <div class="der"><span class="conteo" id="conteoServicios">0</span></div>
           </div>
-          <p class="descripcion">En <b>Mis servicios</b> ves solo los que creaste tú; esos son los que suman a tu ganancia.</p>
+          <p class="descripcion">En <b>Mis servicios</b> ves solo los que creaste tú; esos te dan el 10% de ganancia.</p>
           <div class="pestanas" role="group" aria-label="Filtrar servicios">
             <button type="button" id="tabMios" class="activo" aria-pressed="true">Mis servicios</button>
             <button type="button" id="tabTodos" aria-pressed="false">Todos hoy</button>
@@ -820,22 +825,22 @@ nav .activa,nav .activo,nav [aria-current="page"],.nav-secciones button.activa,.
     var mios = servicios.filter(esMio);
     var vigentes = mios.filter(function(s){ return estadoServicio(s) !== "cancelado"; });
     var ganancia = vigentes.reduce(function(total,s){
-      return total + (Number(primero(s,["tarifa","monto","precio"])) || 0);
+      return total + (Number(primero(s,["tarifa","monto","precio"])) || 0) * 0.10;
     },0);
     var terminados = vigentes.filter(function(s){
       var e = estadoServicio(s);
       return e === "terminado" || e === "completado" || e === "finalizado";
     }).reduce(function(total,s){
-      return total + (Number(primero(s,["tarifa","monto","precio"])) || 0);
+      return total + (Number(primero(s,["tarifa","monto","precio"])) || 0) * 0.10;
     },0);
     var siguiente = siguienteDelRol();
 
     $("gananciaHoy").textContent = dinero(ganancia);
     $("gananciaDetalle").innerHTML = vigentes.length
       ? "<b>" + vigentes.length + "</b> servicio" + (vigentes.length === 1 ? "" : "s") +
-        " creado" + (vigentes.length === 1 ? "" : "s") + " por ti. Los de otros no suman." +
+        " creado" + (vigentes.length === 1 ? "" : "s") + " por ti, al 10% cada uno. Los de otros no suman." +
         (terminados ? "<br>Terminados: " + esc(dinero(terminados)) + "." : "")
-      : "Solo suma los servicios creados por ti.";
+      : "Es el 10% de los viajes creados por ti.";
     $("creadosPorTi").textContent = vigentes.length;
     $("creadosDetalle").textContent = mios.length > vigentes.length
       ? "Cancelados no cuentan en tu ganancia."
@@ -988,13 +993,39 @@ nav .activa,nav .activo,nav [aria-current="page"],.nav-secciones button.activa,.
         "</div>" +
         '<div class="servicio-destino">' + esc(texto(s.destino) || "Destino") + "</div>" +
         '<div class="servicio-meta">' + meta.join(" · ") + "</div>" +
-        (asignacion ? '<div class="servicio-asignacion">' + asignacion + "</div>" : "");
+        (asignacion ? '<div class="servicio-asignacion">' + asignacion + "</div>" : "") +
+        (mio ? '<div class="servicio-ganancia">Tu ganancia (10%): ' + esc(estadoServicio(s)==="cancelado" ? dinero(0)+" · cancelado, no cuenta" : dinero(monto*0.10)) + "</div>" : "");
       cont.appendChild(tarjeta);
+    });
+  }
+
+  function pintarGanancias(){
+    var mios = servicios.filter(esMio);
+    $("conteoGanancias").textContent = mios.length;
+    var cont = $("listaGanancias");
+    if (!mios.length){ cont.innerHTML = '<div class="vacio">Todavía no creas viajes hoy. El primero aparece aquí con tu ganancia del 10%.</div>'; return; }
+    cont.innerHTML = "";
+    mios.forEach(function(s){
+      var info = estadoInfo(s);
+      var monto = Number(primero(s,["tarifa","monto","precio"])) || 0;
+      var cancelado = estadoServicio(s) === "cancelado";
+      var creado = horaTexto(primero(s,["creado","creado_en","fecha_creacion"]));
+      var fila = document.createElement("article");
+      fila.className = "ganancia-viaje" + (cancelado ? " cancelado" : "");
+      fila.innerHTML = '<div><b>' + esc(texto(s.destino) || "Viaje") + '</b><div class="meta">' +
+        esc(texto(primero(s,["folio","id"])) || "") + (creado ? " · " + esc(creado) : "") +
+        " · " + esc(info.etiqueta) + (s.chofer_nombre ? " · Chofer: " + esc(s.chofer_nombre) : "") +
+        (s.forma_pago ? " · " + esc(pagoTexto(s.forma_pago)) : "") + '</div></div>' +
+        '<div class="monto"><div class="meta">Tarifa ' + esc(dinero(monto)) + '</div><strong>' +
+        esc(dinero(cancelado ? 0 : monto * 0.10)) + '</strong><div class="meta">' +
+        (cancelado ? "cancelado, no cuenta" : "tu ganancia (10%)") + '</div></div>';
+      cont.appendChild(fila);
     });
   }
 
   function pintarTodo(){
     pintarDestinos();
+    pintarGanancias();
     pintarResumen();
     pintarRol();
     pintarServicios();
